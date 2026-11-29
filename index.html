@@ -1,171 +1,55 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff1f5">
-  <meta name="description" content="A little note for Blessing.">
-  <title>For Blessing ♡</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --pink: #e94f91; --deep: #8d315b; --ink: #4b2939;
-      --muted: #916b7d; --paper: #fffafc; --line: #f4d8e4;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100svh; color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-      background:
-        radial-gradient(circle at 10% 15%, #ffe0eb 0, transparent 28%),
-        radial-gradient(circle at 90% 85%, #f9d7e5 0, transparent 30%),
-        linear-gradient(145deg, #fff8fb, #fff0f5);
-      display: grid; place-items: center; padding: 22px; overflow-x: hidden;
-    }
-    .glow { position: fixed; inset: auto; width: 240px; height: 240px; border-radius: 50%; filter: blur(60px); opacity: .35; pointer-events:none; }
-    .glow.one { background:#ffb7d2; top:-100px; right:-70px; }
-    .glow.two { background:#ffc5dc; bottom:-120px; left:-80px; }
-    .card {
-      position: relative; width: min(100%, 480px); padding: 34px 25px 28px;
-      border: 1px solid rgba(255,255,255,.9); border-radius: 30px;
-      background: rgba(255,255,255,.78); box-shadow: 0 24px 80px rgba(142,49,91,.12);
-      backdrop-filter: blur(14px); text-align: center; animation: rise .7s ease both;
-    }
-    .eyebrow { color: var(--pink); text-transform: uppercase; letter-spacing: .2em; font-size: .68rem; font-weight: 700; }
-    .heart { font-size: 2rem; display:inline-block; margin: 18px 0 12px; animation: beat 1.6s infinite; }
-    h1,h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; color: var(--deep); }
-    h1 { font-size: clamp(2.35rem, 10vw, 3.3rem); line-height: 1.08; margin: 7px 0 14px; }
-    h2 { font-size: clamp(1.8rem, 8vw, 2.45rem); line-height:1.15; margin: 8px 0 14px; }
-    p { color: var(--muted); font-size: 1rem; line-height: 1.75; margin: 0 auto; max-width: 365px; }
-    .actions { display:flex; flex-direction:column; gap:12px; margin: 27px auto 0; max-width: 310px; }
-    button {
-      appearance:none; border:0; border-radius:999px; padding:16px 20px; min-height:54px;
-      font: 700 .98rem "DM Sans", sans-serif; cursor:pointer; transition:transform .18s, box-shadow .18s, background .18s;
-      -webkit-tap-highlight-color: transparent;
-    }
-    button:active { transform:scale(.98); }
-    .primary { background:linear-gradient(135deg,#f36ca5,#dc4386); color:white; box-shadow:0 10px 24px rgba(233,79,145,.28); }
-    .primary:hover { box-shadow:0 13px 28px rgba(233,79,145,.38); transform:translateY(-1px); }
-    .secondary { background:#fff1f6; color:#a64b73; border:1px solid #f4d4e1; }
-    .quiet { background:transparent; color:#9b7c8b; font-size:.88rem; font-weight:500; min-height:42px; }
-    .small-note { margin-top:22px; font-size:.76rem; color:#b18d9e; }
-    .progress { display:flex; justify-content:center; gap:6px; margin:0 0 22px; }
-    .dot { width:6px;height:6px;border-radius:50%;background:#f1c8d9; }
-    .dot.active { width:20px;border-radius:8px;background:var(--pink); }
-    .hidden { display:none !important; }
-    .letter { text-align:left; background:#fff7fa; border:1px solid var(--line); border-radius:20px; padding:20px; margin-top:22px; }
-    .letter p { max-width:none; font-size:.95rem; }
-    .signature { margin-top:15px !important; color:var(--deep) !important; font-family:"Playfair Display",serif; font-size:1.2rem !important; }
-    .sparkle { color:#e98ab0; }
-    .footer { margin-top:22px; color:#c09bab; font-size:.72rem; }
-    .toast { min-height:24px; margin-top:12px; color:#b34e7a; font-size:.84rem; }
-    @keyframes beat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.15)} 24%{transform:scale(1)} }
-    @keyframes rise { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
-    @media (min-width:600px) { .card { padding:42px 40px 34px; } }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
-  </style>
-</head>
-<body>
-  <div class="glow one"></div><div class="glow two"></div>
-  <main class="card" aria-live="polite">
-    <div class="progress" aria-label="Progress">
-      <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
-    </div>
-
-    <section id="step-one">
-      <div class="eyebrow">A little something for you</div>
-      <div class="heart" aria-hidden="true">♡</div>
-      <h1>Hey, Blessing.</h1>
-      <p>Can you hear me out? Just a little conversation. No pressure, no arguments — just me being honest with you.</p>
-      <div class="actions">
-        <button class="primary" id="listen">Okay, I'm listening ♡</button>
-        <button class="secondary" id="later">Maybe another time</button>
-      </div>
-      <div class="toast" id="toast" role="status"></div>
-      <div class="small-note">Made with a little courage and a lot of heart.</div>
-    </section>
-
-    <section id="step-two" class="hidden">
-      <div class="eyebrow">Thank you for giving me a moment</div>
-      <div class="heart" aria-hidden="true">💗</div>
-      <h2>Can we talk about us?</h2>
-      <p>I know things haven't been perfect. I'm not asking us to erase what happened or act like it didn't matter. I just want us to have an honest conversation and really listen to each other.</p>
-      <div class="actions">
-        <button class="primary" id="continue">Let's talk about it</button>
-        <button class="quiet" id="not-ready">I'm not ready, and that's okay</button>
-      </div>
-    </section>
-
-    <section id="step-three" class="hidden">
-      <div class="eyebrow">From my heart to yours</div>
-      <div class="heart" aria-hidden="true">♡</div>
-      <h2>Can we try again?</h2>
-      <p>Not by pretending nothing happened. By being more intentional, communicating better, and showing through our actions that we can do things differently.</p>
-      <div class="actions">
-        <button class="primary" id="yes">I'm open to that ❤️</button>
-        <button class="secondary" id="think">I need more time</button>
-      </div>
-      <div class="small-note">Whatever your answer is, I want it to be honest.</div>
-    </section>
-
-    <section id="ending" class="hidden">
-      <div class="eyebrow">One thing I want you to know</div>
-      <div class="heart" aria-hidden="true">💌</div>
-      <h2>Thank you, Blessing.</h2>
-      <div class="letter">
-        <p>I don't expect one conversation to fix everything. I know trust is built with consistency, not promises, and I’m willing to put in the effort if we both choose to.</p>
-        <p>I still care about you, and I would love the chance for us to understand each other better and see what we can build from here — patiently, honestly, and together.</p>
-        <p class="signature">With love. ♡</p>
-      </div>
-      <p class="footer">You don't have to reply immediately. Take your time.</p>
-    </section>
-
-    <section id="pause" class="hidden">
-      <div class="eyebrow">I hear you</div>
-      <div class="heart" aria-hidden="true">🌷</div>
-      <h2>That's okay, Blessing.</h2>
-      <p>I respect where you are. Thank you for reading this. If you ever feel ready to talk, the door is open — no pressure.</p>
-      <div class="actions"><button class="secondary" id="back">Back to the beginning</button></div>
-    </section>
-  </main>
-  <script>
-    const sections = ["step-one","step-two","step-three","ending","pause"];
-    const dots = [...document.querySelectorAll(".dot")];
-    function show(id, progress) {
-      sections.forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
-      dots.forEach((d,i) => d.classList.toggle("active", i === progress));
-    }
-    const laterLines = [
-      "Can I have just one minute? 🥺",
-      "I promise, no long speech. Just honesty.",
-      "At least let me make my case? 😅",
-      "Pretty please? ♡"
-    ];
-    let laterCount = 0;
-    document.getElementById("later").addEventListener("click", () => {
-      const btn = document.getElementById("later");
-      const toast = document.getElementById("toast");
-      if (laterCount < laterLines.length) {
-        btn.textContent = laterLines[laterCount++];
-        toast.textContent = "I’ll keep it gentle. You’re still free to say no.";
-      } else {
-        toast.textContent = "No pressure, Blessing. You can leave this here and come back whenever you want.";
-        btn.textContent = "Maybe later ♡";
-      }
-    });
-    document.getElementById("listen").addEventListener("click", () => show("step-two",1));
-    document.getElementById("continue").addEventListener("click", () => show("step-three",2));
-    document.getElementById("not-ready").addEventListener("click", () => show("pause",1));
-    document.getElementById("think").addEventListener("click", () => show("pause",2));
-    document.getElementById("yes").addEventListener("click", () => show("ending",2));
-    document.getElementById("back").addEventListener("click", () => {
-      laterCount = 0;
-      document.getElementById("later").textContent = "Maybe another time";
-      document.getElementById("toast").textContent = "";
-      show("step-one",0);
-    });
-  </script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4f7"><title>For Blessing ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e85b91;--deep:#78344f;--muted:#8d6d7b;--line:#f1d6e0}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;padding:22px;display:grid;place-items:center;background:radial-gradient(circle at 12% 12%,#ffe2ec,transparent 30%),radial-gradient(circle at 90% 90%,#f9dce7,transparent 30%),linear-gradient(145deg,#fffafd,#fff1f6);font-family:"DM Sans",sans-serif;color:#4b2c39}
+.card{width:min(100%,490px);padding:34px 25px 29px;border:1px solid white;border-radius:30px;background:#ffffffdf;box-shadow:0 24px 80px #8b3d5b1c;text-align:center}
+.kicker{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+.heart{font-size:2rem;margin:18px 0 10px;display:inline-block;animation:beat 1.7s infinite}
+h1,h2{font-family:"Playfair Display",Georgia,serif;color:var(--deep);font-weight:600}
+h1{font-size:clamp(2.45rem,10vw,3.3rem);line-height:1.06;margin:8px 0 15px}h2{font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.12;margin:8px 0 15px}
+p{max-width:375px;margin:0 auto;color:var(--muted);font-size:1rem;line-height:1.8}
+.actions{max-width:320px;margin:27px auto 0;display:grid;gap:11px}
+button{border:0;border-radius:999px;min-height:55px;padding:15px 20px;font:700 .96rem "DM Sans",sans-serif;cursor:pointer}
+.primary{background:linear-gradient(135deg,#f174a8,#dc4785);color:white;box-shadow:0 10px 25px #e85b9140}.secondary{background:#fff0f5;color:#9b496d;border:1px solid var(--line)}.subtle{background:transparent;color:#a48694;font-size:.84rem;font-weight:500;min-height:42px}
+.note{margin-top:22px;font-size:.75rem;color:#b495a3}.hidden{display:none!important}
+.letter{margin-top:22px;padding:21px;text-align:left;border-radius:20px;background:#fff7fa;border:1px solid var(--line)}.letter p{max-width:none;font-size:.94rem;margin-bottom:13px}.letter p:last-child{margin-bottom:0}.signoff{font-family:"Playfair Display",Georgia,serif;color:var(--deep)!important;font-size:1.2rem!important}
+.pips{display:flex;justify-content:center;gap:6px;margin-bottom:22px}.pip{width:6px;height:6px;border-radius:9px;background:#f1c8d8}.pip.on{width:20px;background:var(--pink)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main class="card" aria-live="polite">
+<div class="pips"><span class="pip on"></span><span class="pip"></span><span class="pip"></span></div>
+<section id="welcome"><div class="kicker">A tiny note, just for you</div><div class="heart">♡</div>
+<h1>Hey, Izzy mama.</h1><p>Can I have a little moment of your time? Not to argue, not to revisit things just to hurt each other. I want to speak from my heart, and I want to hear yours too.</p>
+<div class="actions"><button class="primary" id="hear">Okay, you have my attention ♡</button><button class="secondary" id="tease">Maybe some other time</button></div><div class="note">For Blessing, from someone who still cares.</div></section>
+<section id="teasing" class="hidden"><div class="kicker">I came prepared to be charming</div><div class="heart">🥹</div><h2>Just a little listening time?</h2>
+<p>I promise to keep it honest. No grand speeches, no pressure, and no pretending that words alone can fix everything.</p><div class="actions"><button class="primary" id="continue">Alright, I'm listening</button><button class="subtle" id="back">Let me read that again</button></div></section>
+<section id="message" class="hidden"><div class="kicker">What I really wanted to say</div><div class="heart">♡</div><h2>Mama, I miss being on the same team.</h2>
+<p>I know I had moments when my focus was so much on chasing the future that I didn't give us the care and attention we needed in the present. My intentions may have been about building something better, but intentions don't cancel out how something felt.</p><br>
+<p>I'm not asking you to forget what hurt, or to trust a promise overnight. I want to understand your side properly, own my part, and show consistency instead of just talking about change.</p>
+<div class="actions"><button class="primary" id="invite">Yes, let's have that conversation ❤️</button><button class="subtle" id="replay">Read it once more</button></div></section>
+<section id="thanks" class="hidden"><div class="kicker">Thank you for hearing me</div><div class="heart">💗</div><h2>Thank you, Blessing.</h2>
+<p>That means more to me than you know. I don't expect one conversation to solve everything. I just want us to give each other the space to be honest, listen without defensiveness, and see whether we can move forward with more care.</p>
+<div class="letter"><p>I still care about you, Izzy mama. I'd like another chance to do the ordinary things better: communicate, make time, be present, and let my actions carry the weight of my words.</p><p>Whenever you're ready, let's talk. Properly. Just you and me.</p><p class="signoff">With love, always. ♡</p></div>
+<div class="note">No pressure to have every answer right now. One honest conversation is a beginning.</div></section>
+</main><script>
+const ids=["welcome","teasing","message","thanks"],pips=[...document.querySelectorAll(".pip")];
+function show(id,n){ids.forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));pips.forEach((p,i)=>p.classList.toggle("on",i===n))}
+document.getElementById("hear").onclick=()=>show("message",2);const teaseButton=document.getElementById("tease");
+const teasePrompts=["Are you sure, Mama? 🥺","Just one minute?","Pretty please, Izzy mama?","Okay, you have my attention ♡"];
+let teaseStep=0;
+teaseButton.onclick=()=>{
+  if(teaseStep<teasePrompts.length){
+    teaseButton.textContent=teasePrompts[teaseStep];
+    teaseStep++;
+  }else{
+    show("message",2);
+  }
+};
+document.getElementById("continue").onclick=()=>show("message",2);document.getElementById("back").onclick=()=>show("welcome",0);
+document.getElementById("invite").onclick=()=>show("thanks",2);document.getElementById("replay").onclick=()=>show("message",2);
+</script></body></html>
